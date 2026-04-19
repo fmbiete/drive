@@ -26,7 +26,7 @@ import (
 
 	"golang.org/x/oauth2/jwt"
 
-	"github.com/boltdb/bolt"
+	"go.etcd.io/bbolt"
 )
 
 var (
@@ -129,7 +129,7 @@ func (c *Context) DeserializeIndex(key string) (*Index, error) {
 
 	var data []byte
 
-	err = db.View(func(tx *bolt.Tx) error {
+	err = db.View(func(tx *bbolt.Tx) error {
 		bucket := tx.Bucket(byteify(IndicesKey))
 		if bucket == nil {
 			return ErrNoSuchDbBucket
@@ -171,7 +171,7 @@ func (c *Context) ListKeys(dir, bucketName string) (chan string, error) {
 			close(keysChan)
 		}()
 
-		db.View(func(tx *bolt.Tx) error {
+		db.View(func(tx *bbolt.Tx) error {
 			bucket := tx.Bucket(byteify(bucketName))
 			if bucket == nil {
 				return ErrNoSuchDbBucket
@@ -201,7 +201,7 @@ func (c *Context) popDbKey(bucketName, key string) error {
 	}
 	defer db.Close()
 
-	return db.Update(func(tx *bolt.Tx) error {
+	return db.Update(func(tx *bbolt.Tx) error {
 		bucket, err := tx.CreateBucketIfNotExists(byteify(IndicesKey))
 		if err != nil {
 			return err
@@ -228,7 +228,7 @@ func (c *Context) RemoveIndex(index *Index, p string) error {
 	}
 	defer db.Close()
 
-	return db.Update(func(tx *bolt.Tx) error {
+	return db.Update(func(tx *bbolt.Tx) error {
 		bucket, err := tx.CreateBucketIfNotExists(byteify(IndicesKey))
 		if err != nil {
 			return err
@@ -247,7 +247,7 @@ func (c *Context) CreateIndicesBucket() error {
 	}
 	defer db.Close()
 
-	return db.Update(func(tx *bolt.Tx) error {
+	return db.Update(func(tx *bbolt.Tx) error {
 		bucket, err := tx.CreateBucketIfNotExists(byteify(IndicesKey))
 		if err != nil {
 			return err
@@ -271,7 +271,7 @@ func (c *Context) SerializeIndex(index *Index) error {
 	}
 	defer db.Close()
 
-	return db.Update(func(tx *bolt.Tx) error {
+	return db.Update(func(tx *bbolt.Tx) error {
 		bucket, err := tx.CreateBucketIfNotExists(byteify(IndicesKey))
 		if err != nil {
 			return err
@@ -315,9 +315,9 @@ func (c *Context) DeInitialize(prompter func(...interface{}) bool, returnOnAnyEr
 	return nil
 }
 
-func (c *Context) OpenDB() (*bolt.DB, error) {
+func (c *Context) OpenDB() (*bbolt.DB, error) {
 	dbPath := DbSuffixedPath(c.AbsPathOf(""))
-	db, err := bolt.Open(dbPath, O_RWForAll, nil)
+	db, err := bbolt.Open(dbPath, O_RWForAll, nil)
 	if err != nil {
 		return db, err
 	}

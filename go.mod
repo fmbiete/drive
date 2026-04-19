@@ -3,7 +3,6 @@ module github.com/odeke-em/drive
 go 1.16
 
 require (
-	github.com/boltdb/bolt v1.3.1
 	github.com/cheggaaa/pb v1.0.29
 	github.com/codegangsta/inject v0.0.0-20150114235600-33e0aa1cb7c0 // indirect
 	github.com/go-martini/martini v0.0.0-20170121215854-22fa46961aab
@@ -26,6 +25,7 @@ require (
 	github.com/odeke-em/statos v0.0.0-20161104082728-292960a201e2
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	github.com/skratchdot/open-golang v0.0.0-20200116055534-eef842397966
+	go.etcd.io/bbolt v1.3.9
 	golang.org/x/crypto v0.0.0-20201217014255-9d1352758620
 	golang.org/x/net v0.0.0-20201216054612-986b41b23924
 	golang.org/x/oauth2 v0.0.0-20201208152858-08078c50e5b5
