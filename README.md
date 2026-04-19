@@ -4,7 +4,7 @@
 
 `drive` is a tiny program to pull or push [Google Drive](https://drive.google.com) files.
 
-`drive` was originally developed by [Burcu Dogan](https://github.com/rakyll) while working on the Google Drive team. Since she is very busy and no longer able to maintain it, I took over drive on `Thursday, 1st January 2015`. This repository contains the latest version of the code.
+`drive` was originally developed by [Burcu Dogan](https://github.com/rakyll) while working on the Google Drive team. Since she is very busy and no longer able to maintain it, [Emmanuel T Odeke](https://github.com/odeke-em) took over drive on `Thursday, 1st January 2015`, but that repository stopped receiving updates on 2021. This repository contains the latest version of the code with some of the changes I need to make it work in my Fedora Linux system.
 
 ## Table of Contents
 
